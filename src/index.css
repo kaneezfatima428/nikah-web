@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-urdu: "Noto Nastaliq Urdu", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-maroon-deep: #3B0712;
+  --color-maroon-royal: #58111E;
+  --color-obsidian: #09090B;
+  --color-obsidian-card: #12090C;
+  --color-gold-metallic: #D4AF37;
+  --color-gold-bright: #F5D061;
+  --color-ivory: #FAF3E0;
+  --color-champagne: #E6D5B8;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-gold-pulse: gold-pulse 3.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gold-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.28));
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(245, 208, 97, 0.62));
+    transform: scale(1.035);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #FAF3E0;
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #09090B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #58111E, #D4AF37);
+    border-radius: 9999px;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(
+    120deg,
+    #D4AF37 0%,
+    #F5D061 32%,
+    #FFF2B2 50%,
+    #D4AF37 68%,
+    #F5D061 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.royal-card-surface {
+  background: radial-gradient(
+      circle at top right,
+      rgba(88, 17, 30, 0.45),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #12090C 0%, #09090B 55%, #1E060C 100%);
+}
